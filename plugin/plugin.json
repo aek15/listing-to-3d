@@ -1,0 +1,22 @@
+{
+  "$schema": "https://agent-plugins.org/schemas/1.0.0/plugin.schema.json",
+  "name": "listing-to-3d",
+  "version": "0.1.0",
+  "description": "Reconstruct a property from a listing link as a plan-based, furnished, walkable 3D scene using the host's browsing and coding tools.",
+  "author": { "name": "aek15" },
+  "extensions": {
+    "com.openai": {
+      "interface": {
+        "displayName": "Listing to 3D",
+        "shortDescription": "Property links to 3D tours",
+        "longDescription": "Paste an individual real-estate listing link. This skill guides ChatGPT or Codex through collecting photos and floor plans, reconstructing the actual layout and furnishings, building a walkable 3D scene, and checking it against the sources. Requires a work environment with browsing, image inspection, files and code execution. Produces a runnable project and supported preview. Dimensions and appearance not established by the sources remain estimates; unavailable source material may require an upload. No separate hosted reconstruction engine or MCP app is included.",
+        "developerName": "aek15",
+        "category": "Productivity",
+        "capabilities": ["Read", "Write"],
+        "defaultPrompt": "Use Listing to 3D to reconstruct the property at the listing URL I provide as a furnished, walkable 3D scene. Inspect all photographs and floor plans, preserve the real layout, and validate the result against the sources.",
+        "logo": "./assets/icon.svg",
+        "composerIcon": "./assets/icon.svg"
+      }
+    }
+  }
+}

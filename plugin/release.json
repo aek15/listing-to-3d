@@ -1,0 +1,12 @@
+{
+  "plugin_id": "plugins_6ac270ec9d808191b6cb07bc2c3a3274",
+  "release_id": "pluginrel_6ac270edea108191a26c47e527240dd2",
+  "plugin_url": "https://chatgpt.com/plugins/plugins_6ac270ec9d808191b6cb07bc2c3a3274",
+  "version": "0.1.0",
+  "scope": "USER",
+  "discoverability": "PRIVATE",
+  "created_on": "2026-10-04",
+  "archive_sha256": "c6a4d9980b6b03888903625ab78ed7541822cc2ab8474f6addf61b9a903248f5",
+  "installation_verified": false,
+  "chatgpt_invocation_verified": false
+}
