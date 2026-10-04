@@ -6,7 +6,9 @@ A reusable skill and private ChatGPT/Codex plugin that turns an individual real-
 
 Install [Listing to 3D](https://chatgpt.com/plugins/plugins_6ac270ec9d808191b6cb07bc2c3a3274) from its private plugin page, then start a new ChatGPT Work chat with the plugin selected and paste the listing URL. This personal plugin link is accessible only to its owner unless sharing is changed. You can also say “Use Listing to 3D to reconstruct this property” followed by the link. Plugin availability and automatic skill activation depend on the host; explicit selection is the clearest way to invoke it.
 
-Version 0.1.0 was saved as a private personal plugin on 4 October 2026. Archive integrity, allowed contents, manifest paths, skill references and source equivalence passed local checks and a separate package review. The first installed invocation in a fresh ChatGPT Work chat remains unverified. The underlying workflow previously produced the locally tested Oksholm 40 reconstruction; that is not a test of ChatGPT plugin installation. The optional system skill validator could not run because PyYAML was unavailable; the package builder checks required frontmatter and the account service accepted the archive.
+Invoking the plugin without a link prompts: **“Paste the link to the property listing you’d like to visualize in 3D.”** It waits for the link before starting and does not ask again when a usable link is already supplied. This is the plugin's conversational opening, not an automatic message sent when its directory page opens.
+
+Version 0.1.0 was saved as a private personal plugin on 4 October 2026. Archive integrity, allowed contents, manifest paths, skill references and source equivalence passed local checks and a separate package review. Version 0.1.1 adds the link-first opening prompt. The first installed invocation in a fresh ChatGPT Work chat remains unverified. The underlying workflow previously produced the locally tested Oksholm 40 reconstruction; that is not a test of ChatGPT plugin installation. The optional system skill validator could not run because PyYAML was unavailable; the package builder checks required frontmatter and the account service accepted the archive.
 
 The plugin packages this workflow and its reference files. It uses the work environment's browsing, image inspection, filesystem and code tools. It does not add a standalone hosted reconstruction service, an embedded MCP viewer, or a listing library. A reconstruction may ask for photographs or plans when the listing cannot be accessed. No separate API key is required by the package itself.
 
@@ -16,7 +18,7 @@ Build the private installation archive with Python 3:
 python3 scripts/package_plugin.py
 ```
 
-This validates the package and writes `dist/listing-to-3d-0.1.0.zip`. The archive contains one portable Agent Plugins package, with `plugin.json`, an icon and `skills/listing-to-3d/`. The root skill remains the single maintained workflow source; packaging copies only explicitly allowed files. No property photos, project outputs, credentials, Git history or dependency folders are included. The ZIP is for private installation, not a prepared public-directory submission.
+This validates the package and writes `dist/listing-to-3d-0.1.1.zip`. The archive contains one portable Agent Plugins package, with `plugin.json`, a synchronized compatibility manifest, an icon and `skills/listing-to-3d/`. The root skill remains the single maintained workflow source; packaging copies only explicitly allowed files. No property photos, project outputs, credentials, Git history or dependency folders are included. The ZIP is for private installation, not a prepared public-directory submission.
 
 ## Direct Codex skill
 

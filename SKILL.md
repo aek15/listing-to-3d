@@ -1,11 +1,21 @@
 ---
 name: listing-to-3d
-description: Reconstruct an actual apartment or house from a real-estate listing URL as a metric, furnished, walkable 3D scene. Use for listing-to-3D requests and when this user pastes only an individual property-listing link, including Funda or another property portal. A bare listing link means run the reconstruction workflow. Do not override an explicit different request such as summarizing, pricing, or evaluating the listing.
+description: Reconstruct an actual apartment or house from a real-estate listing URL as a metric, furnished, walkable 3D scene. Use when the user invokes Listing to 3D or asks to visualize a property, even without a URL; ask for the listing link first when missing. Also use when this user pastes only an individual property-listing link, including Funda or another property portal. A bare listing link means run the reconstruction workflow. Do not override an explicit different request such as summarizing, pricing, or evaluating the listing.
 ---
 
 # Listing to 3D
 
 Treat a single property-listing URL as sufficient input. Produce an actual interactive 3D reconstruction of that property, with first-person walking, free look, collision, inspection mode and source-photo comparisons. This is an evidence reconstruction, not interior design. Follow explicit user constraints over these defaults.
+
+## Ask for the listing first
+
+When the user invokes this plugin or asks to visualize a property without providing a usable listing URL, begin with this short question:
+
+> Paste the link to the property listing you’d like to visualize in 3D.
+
+Then wait for the user's reply. Do not start capability checks, source collection or scene construction before receiving the target link. Do not assume a listing from an example, a previous unrelated property, an open browser tab or a completed reconstruction. Reuse a link from this conversation only when the user clearly identifies that property as the current target. If the user already supplies one usable listing URL, proceed directly without asking for it again. If they supply several without selecting one, ask which property to visualize first. If they send a portal homepage, search-results page or placeholder, ask for the individual property listing.
+
+The question is conversational behavior when the plugin is invoked; do not claim that merely installing or opening the plugin directory automatically sends a chat message. After the user supplies the link, continue the complete workflow below without another start confirmation. Explicit requests to summarize, price or evaluate a listing still take precedence over reconstruction.
 
 ## Check the working environment
 

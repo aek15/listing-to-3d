@@ -57,23 +57,33 @@ def build():
             raise ValueError(f"Unpackaged skill reference: {target}")
     compile((ROOT / "scripts/contact_sheet.py").read_text(), "contact_sheet.py", "exec")
 
+    # The account service added this compatibility overlay to the first release.
+    # Keep it synchronized while retaining one maintained portable manifest.
+    compatibility = {
+        "interface": ui, "name": name, "version": version,
+        "description": manifest["description"], "author": manifest["author"],
+        "keywords": manifest.get("keywords", []), "skills": "./skills",
+    }
+    contents = {relative: path.read_bytes() for relative, path in files.items()}
+    contents[".codex-plugin/plugin.json"] = (json.dumps(compatibility, indent=2) + "\n").encode()
+
     destination = ROOT / "dist" / f"{name}-{version}.zip"
     destination.parent.mkdir(exist_ok=True)
     with zipfile.ZipFile(destination, "w", zipfile.ZIP_DEFLATED) as archive:
-        for relative, path in sorted(files.items()):
+        for relative, data in sorted(contents.items()):
             info = zipfile.ZipInfo(f"{name}/{relative}", (2026, 1, 1, 0, 0, 0))
             info.external_attr = 0o100644 << 16
             info.compress_type = zipfile.ZIP_DEFLATED
-            archive.writestr(info, path.read_bytes())
+            archive.writestr(info, data)
     with zipfile.ZipFile(destination) as archive:
         if archive.testzip() is not None:
             raise ValueError("ZIP integrity check failed")
-        if set(archive.namelist()) != {f"{name}/{p}" for p in files}:
+        if set(archive.namelist()) != {f"{name}/{p}" for p in contents}:
             raise ValueError("ZIP contains unexpected files")
-        for relative, path in files.items():
-            if archive.read(f"{name}/{relative}") != path.read_bytes():
+        for relative, data in contents.items():
+            if archive.read(f"{name}/{relative}") != data:
                 raise ValueError(f"Packaged content differs: {relative}")
-    print(json.dumps({"archive": str(destination), "files": len(files),
+    print(json.dumps({"archive": str(destination), "files": len(contents),
                       "subtitle_length": len(ui["shortDescription"]),
                       "sha256": hashlib.sha256(destination.read_bytes()).hexdigest()}, indent=2))
 

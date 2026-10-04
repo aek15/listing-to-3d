@@ -1,7 +1,7 @@
 {
   "$schema": "https://agent-plugins.org/schemas/1.0.0/plugin.schema.json",
   "name": "listing-to-3d",
-  "version": "0.1.0",
+  "version": "0.1.1",
   "description": "Reconstruct a property from a listing link as a plan-based, furnished, walkable 3D scene using the host's browsing and coding tools.",
   "author": { "name": "aek15" },
   "extensions": {
@@ -13,7 +13,7 @@
         "developerName": "aek15",
         "category": "Productivity",
         "capabilities": ["Read", "Write"],
-        "defaultPrompt": "Use Listing to 3D to reconstruct the property at the listing URL I provide as a furnished, walkable 3D scene. Inspect all photographs and floor plans, preserve the real layout, and validate the result against the sources.",
+        "defaultPrompt": "Use Listing to 3D to reconstruct the property at the listing URL I provide as a furnished, walkable 3D scene. Inspect all photographs and floor plans, preserve the real layout, and validate the result against the sources. If I have not supplied the link, first ask me to paste the property listing URL and wait for my reply.",
         "logo": "./assets/icon.svg",
         "composerIcon": "./assets/icon.svg"
       }
